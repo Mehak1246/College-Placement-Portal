@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Admin Panel</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+    <button class="back-button"
+        onclick="history.back()">
+
+    ←
+
+</button>
+<div class="container">
+
+    <h1>Admin Panel</h1>
+
+    <h2>Add New Job</h2>
+
+    <form method="POST">
+
+        <input type="text"
+               name="company"
+               placeholder="Company Name"
+               required>
+
+        <br><br>
+
+        <input type="text"
+               name="role"
+               placeholder="Job Role"
+               required>
+
+        <br><br>
+
+        <input type="text"
+               name="package"
+               placeholder="Package"
+               required>
+
+        <br><br>
+
+        <button type="submit">
+            Add Job
+        </button>
+
+    </form>
+</div>
+<script src="{{ url_for('static', filename='darkmode.js') }}"></script>
+</body>
+
+</html>

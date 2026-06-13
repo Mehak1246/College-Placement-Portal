@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Placement Portal</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+<button class="dark-mode-btn"
+        onclick="toggleDarkMode()">
+
+    Dark Mode
+
+</button>
+<div class="container">
+<nav>
+
+    <a href="/">Home</a>
+
+    <a href="/register">Student Register</a>
+
+    <a href="/login">Student Login</a>
+
+    <a href="/company_register">Company Register</a>
+
+    <a href="/company_login">Company Login</a>
+
+    <a href="/admin">Admin</a>
+
+</nav>
+
+    <img src="{{ url_for('static',
+         filename='logo.png') }}"
+         class="logo">
+
+    <div class="hero-section">
+
+    <h1>
+        College Placement Portal
+    </h1>
+
+    <p>
+        Welcome to our placement system.
+    </p>
+
+</div>
+
+<script>
+
+function toggleDarkMode() {
+
+    document.body.classList.toggle(
+        "dark-mode"
+    );
+}
+
+</script>
+</div>
+<script src="{{ url_for('static', filename='darkmode.js') }}"></script>
+</body>
+
+</html>

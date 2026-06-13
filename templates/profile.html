@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Profile</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+    <button class="back-button"
+        onclick="history.back()">
+
+    ←
+
+</button>
+<div class="container">
+    <h1>Student Profile</h1>
+
+    <hr>
+{% if student.profile_pic %}
+
+<img src="/resume/{{ student.profile_pic }}"
+     width="150"
+     height="150"
+     style="border-radius:50%;">
+
+{% endif %}
+    <h2>{{ student.name }}</h2>
+
+    <p>Email: {{ student.email }}</p>
+
+    <p>Phone: {{ student.phone }}</p>
+
+    <p>Roll Number: {{ student.roll_number }}</p>
+
+    <p>Branch: {{ student.branch }}</p>
+
+    <p>CGPA: {{ student.cgpa }}</p>
+
+    <p>Skills: {{ student.skills }}</p>
+
+    <br>
+
+<a href="/upload_profile_pic">
+
+    <button>
+        Upload Profile Picture
+    </button>
+
+</a>
+
+    {% if student.resume %}
+
+    <a href="/resume/{{ student.resume }}">
+        <button>View Resume</button>
+    </a>
+
+{% endif %}
+</div>
+<script src="{{ url_for('static', filename='darkmode.js') }}"></script>
+</body>
+
+</html>

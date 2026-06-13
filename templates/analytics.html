@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Analytics</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+    <button class="back-button"
+        onclick="history.back()">
+
+    ←
+
+</button>
+<div class="container">
+
+    <h1>Placement Analytics Dashboard</h1>
+
+    <hr>
+
+    <h2>Total Students: {{ total_students }}</h2>
+
+    <h2>Total Jobs: {{ total_jobs }}</h2>
+
+    <h2>Total Applications: {{ total_applications }}</h2>
+</div>
+<script src="{{ url_for('static', filename='darkmode.js') }}"></script>
+</body>
+
+</html>

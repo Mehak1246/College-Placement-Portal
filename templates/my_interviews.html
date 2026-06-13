@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>My Interviews</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='style.css') }}">
+
+</head>
+
+<body>
+
+<button class="back-button"
+        onclick="history.back()">
+
+    ←
+
+</button>
+
+<div class="container">
+
+    <h1>My Interviews</h1>
+
+    <hr>
+
+    {% if interviews %}
+
+        {% for interview in interviews %}
+
+            <div class="card">
+
+                <h2>
+                    {{ interview.company }}
+                </h2>
+
+                <p>
+                    Role:
+                    {{ interview.role }}
+                </p>
+
+                <p>
+                    Date:
+                    {{ interview.date }}
+                </p>
+
+                <p>
+                    Time:
+                    {{ interview.time }}
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <h2>
+            No Interviews Scheduled
+        </h2>
+
+    {% endif %}
+
+</div>
+
+</body>
+<script src="{{ url_for('static', filename='darkmode.js') }}"></script>
+</html>

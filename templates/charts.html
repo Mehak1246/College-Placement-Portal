@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Placement Charts</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<button class="back-button"
+        onclick="history.back()">
+
+    ←
+
+</button>
+
+<div class="container">
+
+    <h1>Placement Analytics</h1>
+
+    <div class="card">
+
+        <canvas id="placementChart">
+
+        </canvas>
+
+    </div>
+
+</div>
+
+<script>
+
+const ctx = document.getElementById(
+    'placementChart'
+);
+
+new Chart(ctx, {
+
+    type: 'bar',
+
+    data: {
+
+        labels: [
+            'CSE',
+            'IT',
+            'ECE',
+            'ME',
+            'CE'
+        ],
+
+        datasets: [{
+
+            label: 'Placed Students',
+
+            data: [
+                120,
+                90,
+                70,
+                50,
+                40
+            ],
+
+            borderWidth: 1
+
+        }]
+    },
+
+    options: {
+
+        responsive: true,
+
+        scales: {
+
+            y: {
+
+                beginAtZero: true
+            }
+        }
+    }
+});
+
+</script>
+<script src="{{ url_for('static', filename='darkmode.js') }}"></script>
+</body>
+
+</html>

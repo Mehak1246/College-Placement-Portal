@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>AI Resume Screening</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='style.css') }}">
+
+</head>
+
+<body>
+
+<button class="back-button"
+        onclick="history.back()">
+
+    ←
+
+</button>
+
+<div class="container">
+
+    <h1>AI Resume Screening</h1>
+
+    <form method="POST"
+          enctype="multipart/form-data">
+
+        <input type="file"
+               name="resume"
+               required>
+
+        <br><br>
+
+        <button type="submit">
+
+            Analyze Resume
+
+        </button>
+
+    </form>
+
+    {% if score > 0 %}
+
+        <div class="card">
+
+            <h2>
+                Resume Score:
+                {{ score }}/100
+            </h2>
+
+            <h3>
+                Matched Skills
+            </h3>
+
+            <ul>
+
+                {% for skill in matched_skills %}
+
+                    <li>{{ skill }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+            <h3>
+                Missing Skills
+            </h3>
+
+            <ul>
+
+                {% for skill in missing_skills %}
+
+                    <li>{{ skill }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+    {% endif %}
+
+</div>
+<script src="{{ url_for('static', filename='darkmode.js') }}"></script>
+</body>
+
+</html>

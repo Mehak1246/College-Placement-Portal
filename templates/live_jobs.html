@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Live Jobs</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Live Jobs In India</h1>
+
+    {% for job in jobs %}
+
+        <div class="card">
+
+            <h2>{{ job.job_title }}</h2>
+
+            <p>
+                Company:
+                {{ job.employer_name }}
+            </p>
+
+            <p>
+                Location:
+                {{ job.job_city }}
+            </p>
+
+            <p>
+                Employment Type:
+                {{ job.job_employment_type }}
+            </p>
+
+            <a href="{{ job.job_apply_link }}"
+               target="_blank">
+
+                <button>
+                    Apply Now
+                </button>
+
+            </a>
+
+        </div>
+
+        <br>
+
+    {% endfor %}
+
+</div>
+<script src="{{ url_for('static', filename='darkmode.js') }}"></script>
+</body>
+
+</html>

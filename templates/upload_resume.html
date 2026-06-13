@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Upload Resume</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+    <button class="back-button"
+        onclick="history.back()">
+
+    ←
+
+</button>
+<div class="container">
+    <h1>Upload Resume</h1>
+
+    <form method="POST"
+          enctype="multipart/form-data">
+
+        <input type="file"
+               name="resume"
+               required>
+
+        <br><br>
+
+        <button type="submit">
+            Upload
+        </button>
+
+    </form>
+</div>
+<script src="{{ url_for('static', filename='darkmode.js') }}"></script>
+</body>
+
+</html>

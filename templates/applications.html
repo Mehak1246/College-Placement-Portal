@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>My Applications</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='style.css') }}">
+
+</head>
+
+<body>
+
+<button class="back-button"
+        onclick="history.back()">
+
+    ←
+
+</button>
+
+<div class="container">
+
+    <h1>My Applications</h1>
+
+    <hr>
+
+    {% if applications %}
+
+        {% for app in applications %}
+
+            <div class="card">
+
+                <h2>
+                    {{ app.company }}
+                </h2>
+
+                <p>
+                    Role:
+                    {{ app.role }}
+                </p>
+
+                <p>
+                    Status:
+                    {{ app.status }}
+                </p>
+
+            </div>
+
+            <br>
+
+        {% endfor %}
+
+    {% else %}
+
+        <h2>
+            No Applications Yet
+        </h2>
+
+    {% endif %}
+
+</div>
+<script src="{{ url_for('static', filename='darkmode.js') }}"></script>
+</body>
+
+</html>

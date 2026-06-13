@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Company Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <h1>Company Dashboard</h1>
+
+    <div class="button-group">
+
+        <a href="/add_job" class="dashboard-btn">
+            Add Job
+        </a>
+
+        <a href="/manage_applications" class="dashboard-btn">
+            Manage Applications
+        </a>
+
+        <a href="/logout" class="dashboard-btn logout-btn">
+            Logout
+        </a>
+
+    </div>
+
+</div>
+<script src="{{ url_for('static', filename='darkmode.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Manage Applications</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='style.css') }}">
+
+</head>
+
+<body>
+
+<button class="back-button"
+        onclick="history.back()">
+
+    ←
+
+</button>
+
+<div class="container">
+
+    <h1>Manage Applications</h1>
+
+    <hr>
+
+    {% if applications %}
+
+        {% for app in applications %}
+
+            <div class="card">
+
+                <h2>
+                    {{ app.student_name }}
+                </h2>
+
+                <p>
+                    Company:
+                    {{ app.company }}
+                </p>
+
+                <p>
+                    Role:
+                    {{ app.role }}
+                </p>
+
+                <p>
+                    Qualification:
+                    {{ app.qualification }}
+                </p>
+
+                <p>
+                    Experience:
+                    {{ app.experience }}
+                </p>
+
+                <p>
+                    About:
+                    {{ app.about }}
+                </p>
+
+                <p>
+                    Status:
+                    {{ app.status }}
+                </p>
+
+                <br>
+
+                <a href="/shortlist/{{ app.id }}">
+                    <button>
+                        Shortlist
+                    </button>
+                </a>
+
+                <a href="/accept/{{ app.id }}">
+                    <button>
+                     Accept
+                    </button>
+                </a>
+
+                <a href="/reject/{{ app.id }}">
+                    <button>
+                     Reject
+                    </button>
+                </a>
+                <a href="/schedule_interview/{{ app.id }}">
+                    <button>
+                     Schedule Interview
+                    </button>
+                </a>
+            </div>
+
+            <br>
+
+        {% endfor %}
+
+    {% else %}
+
+        <h2>
+            No Applications Found
+        </h2>
+
+    {% endif %}
+
+</div>
+<script src="{{ url_for('static', filename='darkmode.js') }}"></script>
+</body>
+
+</html>

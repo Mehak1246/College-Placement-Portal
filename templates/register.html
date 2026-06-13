@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Register</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+       <button class="back-button"
+        onclick="history.back()">
+
+    ←
+
+</button>
+<div class="container">
+    <h1>Student Registration</h1>
+
+    <form method="POST">
+
+        <input type="text"
+               name="name"
+               placeholder="Enter Name"
+               required>
+
+        <br><br>
+
+        <input type="email"
+               name="email"
+               placeholder="Enter Email"
+               required>
+
+        <br><br>
+
+        <input type="password"
+               name="password"
+               placeholder="Enter Password"
+               required>
+
+        <br><br>
+<input type="text"
+       name="phone"
+       placeholder="Phone Number">
+
+<br><br>
+
+<input type="text"
+       name="roll_number"
+       placeholder="University Roll Number"
+       required>
+
+<br><br>
+
+<input type="text"
+       name="branch"
+       placeholder="Branch">
+
+<br><br>
+
+<input type="text"
+       name="cgpa"
+       placeholder="CGPA">
+
+<br><br>
+
+<input type="text"
+       name="skills"
+       placeholder="Skills">
+        <button type="submit">
+            Register
+        </button>
+
+    </form>
+</div>
+<script src="{{ url_for('static', filename='darkmode.js') }}"></script>
+</body>
+
+</html>
